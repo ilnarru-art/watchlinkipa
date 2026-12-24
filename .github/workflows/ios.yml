@@ -2,7 +2,6 @@ name: Build iOS IPA
 
 on:
   push:
-    paths: ["ios/**", ".github/workflows/ios.yml"]
   workflow_dispatch:
 
 jobs:
@@ -13,6 +12,9 @@ jobs:
         working-directory: ios
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check iOS files
+        run: ls -la
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -28,7 +30,10 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO \
             build
 
       - name: Package IPA
